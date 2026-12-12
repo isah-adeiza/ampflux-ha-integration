@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an enhancement for the thin AmpFlux Home Assistant bridge
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Describe the Home Assistant integration use case or UX gap.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Behavior
+    validations:
+      required: true

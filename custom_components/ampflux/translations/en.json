@@ -1,0 +1,161 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to AmpFlux Edge Box",
+        "description": "Enter the local LAN host and port of your AmpFlux Edge Box.",
+        "data": {
+          "host": "Host or IP Address",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Local IP address or hostname of the AmpFlux Edge Box on your LAN.",
+          "port": "Local HTTP/WebSocket port exposed by the Edge Box (default 8088)."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Discovered AmpFlux Edge Box",
+        "description": "Confirm pairing with {device_name} ({device_id}) at {host}:{port}.",
+        "data": {
+          "pairing_code": "6-Digit Pairing Code"
+        },
+        "data_description": {
+          "pairing_code": "Enter the active 6-digit pairing code shown on the Edge Box local web dashboard."
+        }
+      },
+      "pair": {
+        "title": "Pair with AmpFlux Edge Box",
+        "description": "Enter the 6-digit pairing code displayed in the Edge Box web UI for {device_name} ({device_id}).",
+        "data": {
+          "pairing_code": "6-Digit Pairing Code"
+        },
+        "data_description": {
+          "pairing_code": "Single-use 6-digit code generated on the Edge Box local dashboard (5-minute expiry)."
+        }
+      },
+      "configure_entities": {
+        "title": "Select Controllable Loads",
+        "description": "Choose which Home Assistant entities AmpFlux is allowed to observe and control.",
+        "data": {
+          "managed_entities": "Allowlisted Controllable Entities",
+          "power_sensors": "Optional Power Sensors",
+          "failsafe_timeout_s": "Failsafe Release Timeout (seconds)"
+        },
+        "data_description": {
+          "managed_entities": "Only entities in this allowlist can be actuated by the Edge Box.",
+          "power_sensors": "Optional power (W) sensors synced alongside your controllable loads.",
+          "failsafe_timeout_s": "Seconds after WebSocket disconnect before shedding locks marked release_on_disconnect are released."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate AmpFlux Edge Box",
+        "description": "Your local bearer token for {device_name} ({device_id}) is no longer valid. Enter a new 6-digit pairing code.",
+        "data": {
+          "pairing_code": "6-Digit Pairing Code"
+        },
+        "data_description": {
+          "pairing_code": "Generate a new 6-digit pairing code on the Edge Box web UI and enter it here."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Edge Box Connection",
+        "description": "Update the local LAN host or port for {device_name} ({device_id}).",
+        "data": {
+          "host": "Host or IP Address",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Updated local IP address or hostname of the Edge Box.",
+          "port": "Updated HTTP/WebSocket port of the Edge Box (default 8088)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to reach the AmpFlux Edge Box on the local network.",
+      "invalid_auth": "Pairing code rejected or expired. Generate a fresh code on the Edge Box.",
+      "rate_limited": "Too many pairing attempts. Wait a minute and try again.",
+      "invalid_pairing_code": "Pairing code must be exactly 6 numeric digits.",
+      "unsupported_protocol": "Edge Box protocol version is incompatible with this integration.",
+      "unknown": "Unexpected error while communicating with the Edge Box."
+    },
+    "abort": {
+      "already_configured": "This AmpFlux Edge Box is already configured.",
+      "reauth_successful": "Re-authentication succeeded.",
+      "reconfigure_successful": "Connection settings updated.",
+      "device_mismatch": "The target host belongs to a different AmpFlux Edge Box device ID.",
+      "cannot_connect": "Unable to connect to the AmpFlux Edge Box."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AmpFlux Load Allowlist & Failsafe Options",
+        "data": {
+          "managed_entities": "Allowlisted Controllable Entities",
+          "power_sensors": "Optional Power Sensors",
+          "failsafe_timeout_s": "Failsafe Release Timeout (seconds)"
+        },
+        "data_description": {
+          "managed_entities": "Only entities in this allowlist can be observed or actuated by the Edge Box.",
+          "power_sensors": "Optional power (W) sensors synced alongside your controllable loads.",
+          "failsafe_timeout_s": "Seconds after WebSocket disconnect before shedding locks marked release_on_disconnect are released."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv_power_w": {
+        "name": "PV Power"
+      },
+      "battery_soc_pct": {
+        "name": "Battery State of Charge"
+      },
+      "battery_power_w": {
+        "name": "Battery Power"
+      },
+      "grid_power_w": {
+        "name": "Grid Power"
+      },
+      "home_load_w": {
+        "name": "Home Load"
+      },
+      "active_shed_level": {
+        "name": "Active Shed Level"
+      },
+      "optimizer_status": {
+        "name": "Optimizer Status"
+      },
+      "pv_energy_total_kwh": {
+        "name": "PV Energy Total"
+      },
+      "grid_import_total_kwh": {
+        "name": "Grid Import Total"
+      },
+      "battery_discharge_total_kwh": {
+        "name": "Battery Discharge Total"
+      }
+    },
+    "binary_sensor": {
+      "edge_connected": {
+        "name": "Edge Connected"
+      },
+      "grid_available": {
+        "name": "Grid Available"
+      },
+      "load_shedding_active": {
+        "name": "Load Shedding Active"
+      }
+    },
+    "switch": {
+      "optimizer_enabled": {
+        "name": "Optimizer Enable"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "name": "Operating Mode"
+      }
+    }
+  }
+}

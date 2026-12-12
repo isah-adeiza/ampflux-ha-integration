@@ -1,0 +1,16 @@
+{
+  "domain": "ampflux",
+  "name": "AmpFlux",
+  "codeowners": ["@ampflux"],
+  "config_flow": true,
+  "documentation": "https://github.com/ampflux/ampflux-ha-integration",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/ampflux/ampflux-ha-integration/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": [
+    {
+      "type": "_ampflux._tcp.local."
+    }
+  ]
+}
