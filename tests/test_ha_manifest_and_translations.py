@@ -23,7 +23,12 @@ def test_hacs_and_manifest_schemas() -> None:
     assert manifest["config_flow"] is True
     assert manifest["requirements"] == []
     assert manifest["zeroconf"] == [{"type": "_ampflux._tcp.local."}]
-    assert manifest["codeowners"] == ["@ampflux"]
+    assert manifest["codeowners"] == ["@isah-adeiza"]
+    assert manifest["documentation"] == "https://github.com/isah-adeiza/ampflux-ha-integration"
+    assert (
+        manifest["issue_tracker"]
+        == "https://github.com/isah-adeiza/ampflux-ha-integration/issues"
+    )
 
 
 def test_strings_and_english_translations_match_and_have_data_descriptions() -> None:

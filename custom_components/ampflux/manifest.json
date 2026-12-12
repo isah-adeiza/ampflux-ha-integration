@@ -1,11 +1,11 @@
 {
   "domain": "ampflux",
   "name": "AmpFlux",
-  "codeowners": ["@ampflux"],
+  "codeowners": ["@isah-adeiza"],
   "config_flow": true,
-  "documentation": "https://github.com/ampflux/ampflux-ha-integration",
+  "documentation": "https://github.com/isah-adeiza/ampflux-ha-integration",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/ampflux/ampflux-ha-integration/issues",
+  "issue_tracker": "https://github.com/isah-adeiza/ampflux-ha-integration/issues",
   "requirements": [],
   "version": "0.1.0",
   "zeroconf": [
